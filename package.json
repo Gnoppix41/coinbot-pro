@@ -1,0 +1,51 @@
+{
+  "name": "triangular-arbitrage-bot",
+  "version": "1.0.0",
+  "description": "High-performance triangular arbitrage bot with WebSocket, multiple exchanges, risk management, ML, monitoring, and backtesting",
+  "main": "dist/app.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "dev": "nodemon",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "migration:generate": "typeorm-ts-node-commonjs migration:generate -d ormconfig.js src/database/migrations/$npm_config_name",
+    "migration:run": "typeorm-ts-node-commonjs migration:run -d ormconfig.js",
+    "migration:revert": "typeorm-ts-node-commonjs migration:revert -d ormconfig.js",
+    "backtest": "ts-node scripts/runBacktest.ts",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "ccxt": "^4.5.47",
+    "cors": "^2.8.5",
+    "csv-parser": "^3.0.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "ioredis": "^5.10.1",
+    "pg": "^8.11.3",
+    "prom-client": "^15.0.0",
+    "reflect-metadata": "^0.1.13",
+    "socket.io": "^4.5.4",
+    "typeorm": "^0.3.17",
+    "winston": "^3.11.0",
+    "winston-daily-rotate-file": "^5.0.0",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.10",
+    "@types/node": "^20.10.4",
+    "@types/supertest": "^6.0.2",
+    "@types/ws": "^8.5.10",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.3",
+    "ts-jest": "^29.1.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
